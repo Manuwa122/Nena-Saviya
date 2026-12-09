@@ -119,7 +119,7 @@ create or replace function public.protect_profile_role()
 returns trigger
 language plpgsql
 set search_path = ''
-as $
+as $$
 begin
   if new.role is distinct from old.role
      and current_user not in ('postgres','supabase_admin')
@@ -128,8 +128,7 @@ begin
   end if;
   return new;
 end;
-$;
-
+$$;
 -- Optional one-time administrator bootstrap:
 -- 1) Replace YOUR_EMAIL with your own verified account email.
 -- 2) Run these statements separately in SQL Editor. This temporarily disables
