@@ -478,6 +478,7 @@ document.getElementById('language').addEventListener('change',e=>{lang=e.target.
 function nextQuestion(){qIndex=(qIndex+1)%questions.length;let q=questions[qIndex];document.getElementById('question').textContent=q.q;document.getElementById('feedback').textContent=q.topic+' · Question '+(qIndex+1);document.getElementById('answers').innerHTML=q.a.map((a)=>`<button class="answer" onclick="answer('${String(a).replace(/'/g,"\\'")}')">${a}</button>`).join('')}
 function answer(v){let q=questions[qIndex];let ok=String(v)===String(q.correct);document.getElementById('feedback').textContent=ok?'🎉 Correct! Well done.':'💪 Not quite. Correct answer: '+q.correct;document.getElementById('feedback').style.color=ok?'#15966b':'#d45b82'}
 function showToast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
+async function openRegistration(){const {data:{session}}=await supabaseClient.auth.getSession();if(session){await openMyAccount();return}openModal();authMode='login';toggleAuthMode()}
 function openModal(){document.getElementById('loginModal').classList.add('show')}function closeModal(){document.getElementById('loginModal').classList.remove('show')}
 document.getElementById('loginModal').addEventListener('click',e=>{if(e.target.id==='loginModal')closeModal()});
 renderSubjects();
