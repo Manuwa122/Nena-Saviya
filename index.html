@@ -65,6 +65,8 @@ footer{background:#222044;color:white;padding:48px 0 22px}.footgrid{display:grid
 #teacherDashboard .teacher-panel input:focus,#teacherDashboard .teacher-panel select:focus,#teacherDashboard .teacher-panel textarea:focus,#studentDashboard .student-panel input:focus,#studentDashboard .student-panel select:focus{outline:2px solid #a89cff;border-color:transparent;background:#fff}
 #studentDashboard .student-panel form .btn,#teacherDashboard .teacher-panel .btn{min-height:46px}
 @media(max-width:700px){.teacher-topbar,.teacher-head{align-items:flex-start;flex-direction:column}.teacher-tabs{position:static}.workspace-actions{width:100%}.workspace-actions .btn{flex:1}}
+/* Neat, single-line public navigation on desktop */
+@media(min-width:851px){.nav{gap:12px}.brand{font-size:18px}.navlinks{gap:clamp(9px,1vw,17px);font-size:13px;white-space:nowrap;flex:1;justify-content:center}.navright{gap:8px;flex-shrink:0}.navright .btn{padding:11px 13px;white-space:nowrap}.navlinks a[href="#teacher-login"]{display:none}}
 </style>
 </head>
 <body>
