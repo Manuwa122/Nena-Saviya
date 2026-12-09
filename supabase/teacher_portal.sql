@@ -113,6 +113,23 @@ create policy "Teachers delete own materials" on storage.objects
 for delete to authenticated
 using (bucket_id='teacher-materials' and (storage.foldername(name))[1]=(select auth.uid())::text and (select public.is_teacher()));
 
+-- Allow trusted SQL-editor administration (postgres role) while keeping
+-- browser users restricted to the is_admin() check.
+create or replace function public.protect_profile_role()
+returns trigger
+language plpgsql
+set search_path = ''
+as $
+begin
+  if new.role is distinct from old.role
+     and current_user not in ('postgres','supabase_admin')
+     and not (select public.is_admin()) then
+    raise exception 'Only an admin can change a user role';
+  end if;
+  return new;
+end;
+$;
+
 -- Optional one-time administrator bootstrap:
 -- 1) Replace YOUR_EMAIL with your own verified account email.
 -- 2) Run these statements separately in SQL Editor. This temporarily disables
@@ -121,3 +138,14 @@ using (bucket_id='teacher-materials' and (storage.foldername(name))[1]=(select a
 -- update public.profiles p set role='admin'
 -- where p.id=(select u.id from auth.users u where lower(u.email)=lower('YOUR_EMAIL'));
 -- alter table public.profiles enable trigger protect_profile_role_trigger;
+
+-- Teacher approval (run in SQL Editor after checking the application):
+-- update public.profiles p set role='teacher'
+-- where p.id=(select a.user_id from public.teacher_applications a
+--            where lower(a.email)=lower('TEACHER_EMAIL') and a.status='pending');
+-- update public.teacher_applications
+-- set status='approved' where lower(email)=lower('TEACHER_EMAIL');
+--
+-- Teacher rejection:
+-- update public.teacher_applications
+-- set status='rejected' where lower(email)=lower('TEACHER_EMAIL');
