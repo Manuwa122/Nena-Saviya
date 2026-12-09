@@ -2,6 +2,17 @@
 -- Run this file in Supabase SQL Editor for the existing project.
 -- Students can read and edit ONLY their own profile. They cannot change roles.
 
+create sequence if not exists public.student_code_seq start 100001;
+alter table public.profiles
+  add column if not exists student_code text unique
+    default ('NS-' || lpad(nextval('public.student_code_seq')::text, 6, '0')),
+  add column if not exists age integer check (age between 5 and 100),
+  add column if not exists education_level text check (education_level in ('OL','AL')),
+  add column if not exists grade text,
+  add column if not exists preferred_subjects text[] not null default '{}',
+  add column if not exists interests text,
+  add column if not exists updated_at timestamptz not null default now();
+
 alter table public.profiles enable row level security;
 
 grant select, insert, update on table public.profiles to authenticated;
