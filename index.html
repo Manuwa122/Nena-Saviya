@@ -398,6 +398,29 @@ body.workspace-open #studentDashboard .container,body.workspace-open #teacherDas
 .modal-card select{width:100%;padding:13px;border:1px solid #e7e4ff;border-radius:12px;margin:8px 0 13px;background:#fbfaff;color:#202044}
 .modal-card .btn{min-height:46px}
 
+
+/* DP Education official resource collection */
+.dp-library-section{background:linear-gradient(140deg,#fbf8ff 0%,#f1f5ff 54%,#fff2f7 100%)}
+.dp-source-badge{display:inline-flex;align-items:center;white-space:nowrap;padding:9px 14px;border-radius:30px;background:#fff;border:1px solid #eee7fb;color:#6751c9;font-size:11px;font-weight:900;letter-spacing:.4px}
+.dp-source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.dp-source-card{position:relative;overflow:hidden;min-height:228px;padding:24px;border-radius:23px;border:1px solid rgba(255,255,255,.9);box-shadow:0 13px 32px rgba(67,52,132,.07);background:#fff;display:flex;flex-direction:column;align-items:flex-start;transition:transform .22s,box-shadow .22s}
+.dp-source-card:hover{transform:translateY(-5px);box-shadow:0 21px 43px rgba(67,52,132,.12)}
+.dp-source-card:after{content:"";position:absolute;width:175px;height:175px;border-radius:50%;right:-58px;bottom:-84px;background:rgba(255,255,255,.28)}
+.dp-ol{background:linear-gradient(130deg,#e7f5ff,#f8fcff)}
+.dp-al{background:linear-gradient(130deg,#f4eaff,#fff3f8)}
+.dp-library{background:linear-gradient(130deg,#e8f8f1,#f7fffb)}
+.dp-playlist{background:linear-gradient(130deg,#fff2dc,#fffaf0)}
+.dp-card-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px;margin-bottom:13px}
+.dp-play,.dp-book{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:#fff;color:#e14e75;font-size:18px;box-shadow:0 7px 18px rgba(54,44,110,.07)}
+.dp-book{color:#5b4bdb;font-size:23px}
+.dp-level{font-size:10px;font-weight:900;letter-spacing:1px;color:#75658c;background:rgba(255,255,255,.76);border:1px solid rgba(255,255,255,.9);border-radius:30px;padding:7px 10px}
+.dp-source-card h3{position:relative;z-index:1;margin:0 0 8px;font-size:19px;color:#282342;letter-spacing:-.4px}
+.dp-source-card p{position:relative;z-index:1;color:#706b84;font-size:13px;line-height:1.75;margin:0 0 17px;max-width:490px}
+.dp-source-card a{position:relative;z-index:2;display:inline-flex;align-items:center;margin-top:auto;padding:11px 15px;background:#5b4bdb;color:#fff;border-radius:12px;font-size:12px;font-weight:900;box-shadow:0 8px 18px rgba(91,75,219,.15)}
+.dp-source-card a:hover{background:#4939c7}
+.dp-attribution{margin:18px 0 0;color:#858097;font-size:11px;line-height:1.7}
+@media(max-width:650px){.dp-source-grid{grid-template-columns:1fr}.dp-source-card{min-height:205px;padding:21px}.dp-source-card h3{font-size:17px}.dp-source-badge{display:none}}
+
 </style>
 </head>
 <body>
@@ -468,6 +491,45 @@ body.workspace-open #studentDashboard .container,body.workspace-open #teacherDas
 </div>
 <div class="video-more"><span>තවත් නොමිලේ පාඩම් සඳහා අධ්‍යාපනික වීඩියෝ සම්පත් වෙත යන්න.</span><a href="https://www.youtube.com/@SahanSudarakaPhysics" target="_blank" rel="noopener">O/L Science සහ තවත් පාඩම් ↗</a></div>
 </div></section>
+<section class="dp-library-section" id="dp-education">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="kicker">OFFICIAL DP EDUCATION RESOURCES</div>
+        <h2>DP Education වීඩියෝ පාඩම් සහ අධ්‍යයන සම්පත්</h2>
+        <p>O/L සහ A/L සඳහා DP Education නිල YouTube channels සහ Digital Library වෙත මෙතැනින් පිවිසෙන්න.</p>
+      </div>
+      <span class="dp-source-badge">Official learning sources</span>
+    </div>
+    <div class="dp-source-grid">
+      <article class="dp-source-card dp-ol">
+        <div class="dp-card-top"><span class="dp-play">▶</span><span class="dp-level">O/L · SINHALA</span></div>
+        <h3>DP Education — O/L Sinhala</h3>
+        <p>6–11 ශ්‍රේණි සඳහා විෂය පාඩම්, ගණිතය, විද්‍යාව, ICT සහ ප්‍රශ්න පත්‍ර සාකච්ඡා.</p>
+        <a href="https://www.youtube.com/@DPEducationOLSubjects" target="_blank" rel="noopener noreferrer">O/L YouTube Channel බලන්න ↗</a>
+      </article>
+      <article class="dp-source-card dp-al">
+        <div class="dp-card-top"><span class="dp-play">▶</span><span class="dp-level">A/L · SINHALA</span></div>
+        <h3>DP Education — A/L Sinhala</h3>
+        <p>Combined Mathematics, Physics, Biology, Chemistry, ICT, Accounting සහ අනෙකුත් A/L විෂය පාඩම්.</p>
+        <a href="https://www.youtube.com/@DPEducationALSubjects" target="_blank" rel="noopener noreferrer">A/L YouTube Channel බලන්න ↗</a>
+      </article>
+      <article class="dp-source-card dp-library">
+        <div class="dp-card-top"><span class="dp-book">▤</span><span class="dp-level">DIGITAL LIBRARY</span></div>
+        <h3>DP Education Digital Library</h3>
+        <p>සිංහල, தமிழ் සහ English භාෂාවලින් පාඩම්, ඉගෙනුම් ද්‍රව්‍ය සහ Live Class තොරතුරු සොයන්න.</p>
+        <a href="https://www.dplibrary.lk/en" target="_blank" rel="noopener noreferrer">Digital Library විවෘත කරන්න ↗</a>
+      </article>
+      <article class="dp-source-card dp-playlist">
+        <div class="dp-card-top"><span class="dp-play">▶</span><span class="dp-level">A/L · ECONOMICS</span></div>
+        <h3>A/L Economics — Full Playlist</h3>
+        <p>DP Education මඟින් බෙදාගත් උසස් පෙළ ආර්ථික විද්‍යාව පාඩම් මාලාව.</p>
+        <a href="https://www.youtube.com/playlist?list=PLmLnnsAHQpTboGHM1-ehssKIbMrVh2dSf" target="_blank" rel="noopener noreferrer">Playlist එක නරඹන්න ↗</a>
+      </article>
+    </div>
+    <p class="dp-attribution">මෙම සබැඳි DP Education හි නිල YouTube සහ Digital Library සම්පත් වෙත යොමු කරයි. වීඩියෝ සහ පාඩම් අන්තර්ගතයේ හිමිකම මුල් ප්‍රකාශකයා සතුය.</p>
+  </div>
+</section>
 <section class="paper-area" id="resources"><div class="container"><div class="section-head"><div><div class="kicker" data-i="resourceKicker">නොමිලේ අධ්‍යයන සම්පත්</div><h2 data-i="resourceTitle">විභාගයට සූදානම් වන්න</h2><p data-i="resourceDesc">පහත සම්පත් කොටස් ඔබට ඉගෙනුම් ආරම්භයක් ලබා දෙයි.</p></div><a href="#quiz" class="text-link" data-i="tryQuiz">ප්‍රශ්නාවලිය උත්සාහ කරන්න →</a></div><div class="paper-grid">
 <div class="paper"><span class="tag">O/L · MATHS</span><h3 data-i="p1t">ගණිතය — ආදර්ශ ප්‍රශ්න</h3><p data-i="p1d">ගණිත කුසලතා පුහුණු කිරීමට ප්‍රශ්න එකතුවක්.</p><button onclick="showToast('Demo resource: Add your PDF link here.')" data-i="openResource">සම්පත විවෘත කරන්න ↗</button></div>
 <div class="paper"><span class="tag">A/L · PHYSICS</span><h3 data-i="p2t">භෞතික විද්‍යාව — සංකල්ප</h3><p data-i="p2d">මූලික සංකල්ප නැවත අධ්‍යයනය කිරීමට මාර්ගෝපදේශය.</p><button onclick="showToast('Demo resource: Add your PDF link here.')" data-i="openResource">සම්පත විවෘත කරන්න ↗</button></div>
